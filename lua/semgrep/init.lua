@@ -9,6 +9,7 @@ M.hover = require("semgrep.hover")
 M.pickers = require("semgrep.pickers")
 M.store = require("semgrep.store")
 M.search = require("semgrep.search")
+M.taint = require("semgrep.taint")
 
 --- Toggle the autofix-on-scan behaviour at runtime.
 ---@param enabled boolean|nil When nil, flips current value.
@@ -75,6 +76,10 @@ local function create_commands()
     local pattern = args.args ~= "" and args.args or nil
     require("semgrep.search").search({ pattern = pattern })
   end, { nargs = "?", desc = "Semgrep: search for a code pattern in the workspace" })
+
+  vim.api.nvim_create_user_command("SemgrepTaint", function()
+    require("semgrep.taint").taint()
+  end, { desc = "Semgrep: taint-mode analysis (source -> sink)" })
 end
 
 local function create_autocmds()
